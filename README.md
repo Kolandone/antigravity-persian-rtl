@@ -2,6 +2,7 @@
 
 # راست‌چین فارسی و مدیریت هوشمند متن دوزبانه برای Antigravity
 
+[![Windows EXE](https://img.shields.io/badge/Windows-EXE%20Installer-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/Kolandone/antigravity-persian-rtl/releases/latest/download/AntigravityPersianRTL.exe)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-0284c7?style=flat-square)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
@@ -30,53 +31,58 @@
 
 ## پیش‌نیازها
 
-1. **[Node.js 18 یا بالاتر](https://nodejs.org/)** (روی سیستم نصب و در `PATH` باشد).
-2. **فونت فارسی (توصیه‌شده):** نصب [فونت وزیرمتن (Vazirmatn)](https://github.com/rastikerdar/vazirmatn/releases) روی ویندوز، یا قرار دادن فایل `Vazirmatn-Variable.woff2` درون پوشه `assets/` کنار اسکریپت (در صورت وجود در سیستم، هنگام نصب به‌طور خودکار شناسایی می‌شود).
+- برای استفاده از فایل **`AntigravityPersianRTL.exe`** به **هیچ پیش‌نیازی نیاز نیست** (فونت فارسی `Vazirmatn` و موتور کامل داخل خود فایل `.exe` تعبیه شده است).
+- اگر می‌خواهید از اسکریپت `apply.cmd` / `patcher.mjs` استفاده کنید: **[Node.js 18 یا بالاتر](https://nodejs.org/)**.
 
 ---
 
 ## راهنمای نصب (گام‌به‌گام)
 
-### روش اول: اجرای سریع در ویندوز (پیشنهادی)
+### روش اول: دانلود فایل اجرایی ویندوز (`AntigravityPersianRTL.exe`) — بدون نیاز به Node.js (پیشنهادی)
 
-1. ریپازیتوری را کلون کنید یا از دکمه **Code -> Download ZIP** دانلود کرده و از حالت فشرده خارج کنید:
+1. فایل نصب‌کننده را مستقیماً از لینک زیر دانلود کنید:
+   - **[دانلود AntigravityPersianRTL.exe](https://github.com/Kolandone/antigravity-persian-rtl/releases/latest/download/AntigravityPersianRTL.exe)**
+2. روی `AntigravityPersianRTL.exe` دابل‌کلیک کنید (منوی ترمینال برای خوانایی کامل به زبان انگلیسی نمایش داده می‌شود).
+3. عدد `1` (`Install / Update Persian RTL`) را وارد کرده و **Enter** بزنید.
+4. اگر Antigravity یا Antigravity IDE هنوز در پس‌زمینه (حتی در System Tray) باز باشد، برنامه می‌پرسد که خودش آن را ببندد (`y/n`)؛ با زدن `y` برنامه بسته می‌شود، پچ نصب می‌شود و در پایان از شما می‌پرسد آیا دوباره اجرا شود.
+
+> نکته: اگر قبلاً پچ‌های قدیمی مثل `Persian Gravity` یا `mmnaderi/antigravity-rtl` را نصب کرده باشید، نصب‌کننده به‌صورت خودکار نسخه پایه سالم را شناسایی کرده و آن‌ها را پاک‌سازی می‌کند.
+
+### روش دوم: اجرا از سورس با Node.js (`apply.cmd` یا خط فرمان)
+
+1. ریپازیتوری را کلون کنید یا از **Code -> Download ZIP** دانلود و استخراج کنید:
    <div dir="ltr">
 
    ```bash
    git clone https://github.com/Kolandone/antigravity-persian-rtl.git
+   cd antigravity-persian-rtl
    ```
 
    </div>
-2. برای جلوگیری از خط فارسی در ترمینال ویندوز، منوی کنسول به زبان انگلیسی طراحی شده است؛ کافی است روی فایل `apply.cmd` دابل‌کلیک کنید.
-3. در منو عدد `1` (`Install / Update Persian RTL`) را وارد کرده و **Enter** بزنید.
-4. اگر Antigravity یا Antigravity IDE هنوز در پس‌زمینه (حتی در System Tray) باز باشد، برنامه از شما می‌پرسد که خودش آن را ببندد (`y/n`)؛ با زدن `y` برنامه بسته می‌شود، پچ نصب می‌شود و در پایان امکان اجرای مجدد آن به شما داده می‌شود.
+2. فایل `apply.cmd` را اجرا کنید و گزینه `1` را بزنید، یا مستقیماً در PowerShell / Terminal اجرا کنید:
+   <div dir="ltr">
 
-> نکته: اگر قبلاً پچ‌های قدیمی مثل `Persian Gravity` یا `mmnaderi/antigravity-rtl` را نصب کرده باشید، نصب‌کننده به‌صورت خودکار نسخه پایه سالم را شناسایی کرده و آن‌ها را پاک‌سازی می‌کند.
+   ```powershell
+   # بررسی وضعیت فعلی و پچ‌های نصب‌شده
+   node patcher.mjs status
 
-### روش دوم: نصب از طریق خط فرمان (PowerShell / Terminal)
+   # ابتدا Antigravity Desktop و IDE را ببندید، سپس نصب کنید:
+   node patcher.mjs install
 
-<div dir="ltr">
+   # یا نصب فقط برای یکی از نسخه‌ها:
+   node patcher.mjs install --target desktop
+   node patcher.mjs install --target ide
+   ```
 
-```powershell
-git clone https://github.com/Kolandone/antigravity-persian-rtl.git
-cd antigravity-persian-rtl
+   </div>
 
-# بررسی وضعیت فعلی و پچ‌های نصب‌شده
-node patcher.mjs status
-
-# ابتدا Antigravity Desktop و IDE را ببندید، سپس نصب کنید:
-node patcher.mjs install
-```
-
-</div>
-
-در صورت تمایل می‌توانید فقط یکی از نسخه‌ها را هدف بگیرید:
+### ساخت فایل EXE از سورس (اختیاری برای توسعه‌دهندگان)
 
 <div dir="ltr">
 
 ```powershell
-node patcher.mjs install --target desktop
-node patcher.mjs install --target ide
+go test -v ./...
+go build -trimpath -ldflags="-s -w" -o dist/AntigravityPersianRTL.exe .
 ```
 
 </div>
