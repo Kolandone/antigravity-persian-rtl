@@ -1,0 +1,22 @@
+{
+  "name": "antigravity-persian-rtl",
+  "version": "1.0.0",
+  "description": "Complete Persian RTL & Smart Bidirectional (Bidi) Engine for Antigravity Desktop and Antigravity IDE",
+  "license": "MIT",
+  "author": "KOLAND (@kolandjs1)",
+  "homepage": "https://github.com/Kolandone/antigravity-persian-rtl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kolandone/antigravity-persian-rtl.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/bidi.test.mjs",
+    "status": "node patcher.mjs status",
+    "install-rtl": "node patcher.mjs install",
+    "uninstall-rtl": "node patcher.mjs uninstall",
+    "menu": "node patcher.mjs menu"
+  }
+}
